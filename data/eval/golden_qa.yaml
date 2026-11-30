@@ -20,9 +20,11 @@ samples:
 
   - question: Qual o limite de faltas permitido por disciplina?
     ground_truth: >-
-      O estudante pode faltar no máximo 25% da carga horária total da disciplina.
-      Ultrapassando esse limite de faltas, é reprovado por frequência,
-      independentemente das notas obtidas.
+      O Art. 67 do Regimento exige frequência de, no mínimo, setenta e cinco por
+      cento da carga horária da disciplina. O estudante pode faltar no máximo 25%
+      dessa carga horária. Ultrapassando esse limite, é reprovado por frequência,
+      independentemente das notas obtidas. Numa disciplina de 60 h, o máximo é
+      15 faltas no registro.
 
   - question: Qual o valor da bolsa de iniciação científica (PIBIC)?
     ground_truth: >-
@@ -49,3 +51,118 @@ samples:
     ground_truth: >-
       O curso de Bacharelado em Ciência da Computação, em Teresina, pertence ao
       Centro de Tecnologia e Urbanismo (CTU) da UESPI.
+
+  - question: A partir de quando o estudante pode trancar a matrícula e por quantos períodos?
+    ground_truth: >-
+      O Art. 43 do Regimento permite o trancamento da matrícula a partir da
+      conclusão do segundo bloco. O trancamento do bloco pode ser concedido por
+      dois períodos consecutivos ou três intercalados. Em casos excepcionais,
+      também cabe por falta de saúde física ou mental, posse em concurso público
+      fora do município da unidade e convocação para o serviço militar obrigatório
+      por até um ano. O tempo de trancamento não é computado no prazo máximo de
+      integralização do curso.
+
+  - question: O período de trancamento entra no prazo máximo de integralização?
+    ground_truth: >-
+      Não. O § 3º do Art. 43 do Regimento estabelece que o tempo de trancamento
+      da matrícula não é computado para a integralização curricular dentro do
+      prazo máximo fixado para o curso. O Art. 46, por sua vez, prevê o
+      cancelamento da matrícula institucional quando se torna impossível
+      integralizar o currículo no prazo do projeto político-pedagógico.
+
+  - question: Qual a média para aprovação e quando o estudante pode fazer exame final?
+    ground_truth: >-
+      O Art. 67 do Regimento considera aprovado o estudante com média final igual
+      ou superior a sete e frequência de, no mínimo, setenta e cinco por cento da
+      carga horária. Quem não atingir média sete pode fazer exame final se tiver
+      média igual ou superior a quatro. Nesse caso, é aprovado quando obtiver nota
+      igual ou superior a seis na média final resultante do somatório da avaliação
+      final com a média das avaliações somativas. O Art. 68 define o exame final
+      como prova escrita realizada até cinco dias úteis após o encerramento do
+      período letivo.
+
+  - question: Qual é a frequência mínima para não reprovar por falta?
+    ground_truth: >-
+      O Art. 67 do Regimento exige frequência de, no mínimo, setenta e cinco por
+      cento da carga horária prevista na disciplina. Abaixo disso, o estudante não
+      atende à condição de aprovação por frequência.
+
+  - question: O que acontece se o estudante deixar de se matricular por dois semestres consecutivos?
+    ground_truth: >-
+      O Art. 46 do Regimento prevê o cancelamento da matrícula institucional
+      quando o aluno não se matricular por período superior a dois semestres
+      letivos consecutivos ou três semestres intercalados.
+
+  - question: A reprovação três vezes na mesma disciplina cancela a matrícula?
+    ground_truth: >-
+      Sim, no âmbito curricular. O Art. 44 do Regimento estabelece o cancelamento
+      da matrícula curricular quando o aluno é reprovado três vezes na mesma
+      disciplina, e também quando é reprovado em todas as disciplinas do bloco
+      anterior.
+
+  - question: O que ocorre se o aluno for reprovado em três ou mais disciplinas do bloco?
+    ground_truth: >-
+      O Art. 47 do Regimento retém o aluno no último bloco que cursou quando ele
+      é reprovado em três ou mais disciplinas desse bloco. Ele pode ser
+      matriculado em disciplinas do bloco seguinte, exceto nas que exigirem
+      pré-requisito.
+
+  - question: Quais são os critérios do Regimento para a transferência interna?
+    ground_truth: >-
+      O Art. 59 do Regimento analisa a transferência interna, além do que o
+      edital exigir, pela existência de vagas no curso, pela integralização de
+      quatro períodos na instituição e por coeficiente de rendimento equivalente
+      ou superior à média de aprovação em vigor.
+
+  - question: Como funciona o aproveitamento de disciplinas na transferência externa?
+    ground_truth: >-
+      No Art. 59, § 2º, do Regimento, a transferência externa exige, entre outros
+      critérios, a comprovação de equivalência das disciplinas ou atividades
+      acadêmicas, ou do aproveitamento concedido, depois da análise dos conteúdos
+      curriculares cumpridos na instituição de origem.
+
+  - question: O que é a colação de grau e quais são as modalidades na UESPI?
+    ground_truth: >-
+      No Guia do Estudante de 2019, a colação de grau é o ato solene em que os
+      graduandos, após a outorga do grau, tornam-se graduados. O guia descreve
+      três modalidades: a convencional, às quintas e sextas-feiras na capital e
+      aos sábados no interior; a em separado, de caráter anual e quinzenal; e a
+      extraordinária, somente em urgência comprovada, como aprovação em concurso
+      público, em pós-graduação stricto sensu ou convocação de emprego.
+
+  - question: Quais os requisitos e o valor da monitoria remunerada?
+    ground_truth: >-
+      O Edital PREG/UESPI nº 003/2026 exige matrícula em curso de graduação da
+      UESPI a partir do 2º bloco, aprovação na seleção da disciplina e
+      aproveitamento igual ou superior a 7,5 na disciplina pretendida ou em
+      equivalente. A jornada é de até 12 horas semanais. O edital oferece 600
+      bolsas remuneradas por mês, pagas em quatro parcelas de R$ 700,00. A
+      monitoria remunerada não acumula com PIBIC, PIBID, PIBEU, PET, Residência
+      Pedagógica ou outra bolsa da UESPI, da CAPES ou de programa mantido pela
+      instituição, salvo auxílio alimentação e auxílio moradia.
+
+  - question: O que é o PIBEU e qual a carga horária do bolsista discente?
+    ground_truth: >-
+      O PIBEU é o Programa Institucional de Bolsas em Extensão Universitária,
+      regido pelo Edital PREX/PIBEU nº 026/2025. Para o discente bolsista, a
+      carga horária vai de 250 a 500 horas nos programas e de 125 a 250 horas
+      nos projetos. A certificação respeita o limite de 10 horas por dia e 5
+      horas por turno.
+
+  - question: Qual a jornada máxima do estágio não obrigatório?
+    ground_truth: >-
+      A Resolução CEPEX 004/2021 define que, no estágio não obrigatório, a
+      jornada semanal é de no máximo 30 horas e a carga horária diária de no
+      máximo 6 horas. No estágio obrigatório, a jornada semanal e a carga
+      horária diária são as estabelecidas no projeto pedagógico do curso.
+
+  - question: A carga horária da Residência Pedagógica pode ser aproveitada como estágio?
+    ground_truth: >-
+      A Portaria PREG nº 329/2020, editada para o Edital CAPES nº 001/2020,
+      reconhece a carga horária do Programa de Residência Pedagógica como
+      estágio supervisionado obrigatório nos cursos participantes. O
+      aproveitamento vale para quem conclui os módulos com êxito, comprovado
+      por declaração do professor-orientador com ciência da coordenação
+      institucional do programa. O residente matriculado no estágio não precisa
+      frequentar as aulas desse componente, porque integraliza a carga horária
+      pelo programa.

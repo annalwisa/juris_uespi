@@ -101,20 +101,33 @@ def _examples_table(counts: list[int], pct: int) -> str:
     return "\n".join(lines)
 
 
+def _exemplo_disciplina_60h(pct: int, freq: int) -> str:
+    """Exemplo ilustrativo: 25% de 60 h = 15 faltas; frequência mínima = 45 h."""
+    ch = 60
+    max_faltas = int(ch * pct / 100)
+    freq_horas = int(ch * freq / 100)
+    return (
+        f"Por exemplo, numa disciplina de **{ch} h**, o máximo é **{max_faltas} faltas** "
+        f"no registro ({pct}% de {ch}) e é preciso pelo menos **{freq_horas} h** de frequência."
+    )
+
+
 def _response_faltas_scenario_days(days: int, cfg: dict) -> str:
     pct = cfg["faltas_percentual_maximo"]
     freq = cfg["frequencia_minima_percentual"]
     reg = regimento_link_markdown()
 
-    return f"""Você perguntou sobre **{days} dias** sem comparecer. O limite do Regimento da UESPI é calculado sobre as **faltas registradas no SIGAA** (em geral, até **{pct}%** da carga horária da disciplina — mínimo **{freq}%** de frequência), **não sobre o número de dias** que você faltou.
+    return f"""Você perguntou sobre **{days} dias** sem comparecer. Pelo **Art. 67 do Regimento Geral da UESPI**, o limite é calculado sobre as **faltas registradas no SIGAA** (até **{pct}%** da carga horária da disciplina — mínimo **{freq}%** de frequência), **não sobre o número de dias** que você faltou. Abaixo de {freq}% de frequência, a reprovação por falta ocorre independentemente das notas.
 
 **O que fazer:** abra o registro da disciplina no SIGAA, some as **faltas lançadas** e compare com **{pct}% × CH** (não use só a contagem de dias).
+
+{_exemplo_disciplina_60h(pct, freq)} O número exato da sua disciplina depende da carga horária no SIGAA.
 
 **Exemplos** (substitua pela CH real da sua disciplina, considerando **{days}** faltas no registro):
 
 {_examples_table([days], pct)}
 
-Artigos e exceções: {reg} ou a coordenação do seu curso."""
+Fonte: **Art. 67** do Regimento Geral da UESPI ({reg}). Em caso específico, confirme a carga horária com a coordenação do seu curso."""
 
 
 def _response_faltas_scenario_registered(count: int, cfg: dict) -> str:
@@ -122,15 +135,17 @@ def _response_faltas_scenario_registered(count: int, cfg: dict) -> str:
     freq = cfg["frequencia_minima_percentual"]
     reg = regimento_link_markdown()
 
-    return f"""Com **{count} faltas** no registro acadêmico (como aparecem no SIGAA), **não dá para afirmar** se você reprova sem a **carga horária (CH)** da disciplina. Pelo Regimento da UESPI, em geral é preciso **no mínimo {freq}%** de frequência (até **{pct}%** de faltas sobre a CH).
+    return f"""Com **{count} faltas** no registro acadêmico (como aparecem no SIGAA), **não dá para afirmar** se você reprova sem a **carga horária (CH)** da disciplina. O **Art. 67 do Regimento Geral da UESPI** exige no mínimo **{freq}%** de frequência (até **{pct}%** de faltas sobre a CH). Abaixo disso, a reprovação por falta ocorre independentemente das notas.
 
 **Como calcular:** máximo de faltas permitidas ≈ **{pct}% × CH** da disciplina (confira no SIGAA ou com a coordenação).
+
+{_exemplo_disciplina_60h(pct, freq)}
 
 **Exemplos** (substitua pela CH real da sua disciplina):
 
 {_examples_table([count], pct)}
 
-Artigos e exceções: {reg} ou a coordenação do seu curso."""
+Fonte: **Art. 67** do Regimento Geral da UESPI ({reg}). Em caso específico, confirme a carga horária com a coordenação do seu curso."""
 
 
 def _response_faltas_scenario(question: str, cfg: dict) -> str | None:
@@ -146,9 +161,10 @@ def _response_faltas_scenario(question: str, cfg: dict) -> str | None:
 def _response_faltas(cfg: dict) -> str:
     pct = cfg["faltas_percentual_maximo"]
     freq = cfg["frequencia_minima_percentual"]
-    return f"""O **número máximo de faltas** para não ser reprovado por frequência é de **{pct}%** da carga horária da disciplina — ou seja, é necessário ter no mínimo **{freq}%** de frequência (conforme Regimento da UESPI).
+    reg = regimento_link_markdown()
+    return f"""Para não ser reprovado por frequência, é preciso comparecer a pelo menos **{freq}%** da carga horária da disciplina. O limite de faltas é de **{pct}%** dessa carga horária — abaixo de {freq}% de frequência, a reprovação por falta ocorre independentemente das notas. Essa regra está no **Art. 67 do Regimento Geral da UESPI** ({reg}).
 
-Para o artigo exato e exceções, consulte o {regimento_link_markdown()} ou a coordenação do seu curso."""
+{_exemplo_disciplina_60h(pct, freq)} O número exato da sua disciplina depende da carga horária no SIGAA."""
 
 
 def _response_bolsa(cfg: dict) -> str:
